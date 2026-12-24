@@ -20,11 +20,11 @@ export default function HeroSection() {
   const [isLongVideo, setIsLongVideo] = useState(false);
   const [trimRange, setTrimRange] = useState({ start: "00:00", end: "03:00" });
   
-  // ✅ 분석 상태 및 진행률 관리
+  // 분석 상태 및 진행률 관리
   const [isAnalyzing, setIsAnalyzing] = useState(false);
   const [progress, setProgress] = useState(0);
 
-  // ✅ 용량 제한 상수 (30MB)
+  // 용량 제한 상수 (30MB)
   const MAX_FILE_SIZE = 30 * 1024 * 1024; 
 
   useEffect(() => {
@@ -97,9 +97,9 @@ export default function HeroSection() {
       return;
     }
 
-    // ✅ [추가] 30MB 용량 제한 체크
+    // 30MB 용량 제한 체크
     if (file.size > MAX_FILE_SIZE) {
-        alert(`⚠️ 업로드 실패: 파일 용량이 너무 큽니다. (최대 30MB)\n현재 파일 용량: ${(file.size / (1024 * 1024)).toFixed(1)}MB`);
+        alert(`업로드 실패: 파일 용량이 너무 큽니다. (최대 30MB)\n현재 파일 용량: ${(file.size / (1024 * 1024)).toFixed(1)}MB`);
         setFileName("");
         return;
     }
@@ -110,7 +110,7 @@ export default function HeroSection() {
       video.onloadedmetadata = async () => {
         window.URL.revokeObjectURL(video.src);
         if (video.duration > 180) {
-          alert("⚠️ 업로드 실패: 3분을 초과하는 영상은 분석할 수 없습니다.");
+          alert("업로드 실패: 3분을 초과하는 영상은 분석할 수 없습니다.");
           setFileName("");
         } else {
           setFileName(file.name);
@@ -303,7 +303,7 @@ export default function HeroSection() {
               <span className="upload-text">
                 {fileName ? fileName : "Image & Video"}
               </span>
-              {/* ✅ 용량 제한 가이드 텍스트 추가 */}
+              {/* 용량 제한 가이드 텍스트 추가 */}
               <p className="upload-hint">Max 30MB</p>
             </label>
             <input
