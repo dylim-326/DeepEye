@@ -62,8 +62,8 @@ To eliminate single-model bias, DeepEye visually differentiates attribution laye
   <img src="assets/interactive_qa.png" alt="Interactive Forensic Q&A" width="70%">
 </p>
 
-* **Grounded LLM Reasoning**: The language model acts strictly as an interpreter rather than an unguided classifier. Serialized XAI metrics prevent hallucinations.
-* **Conversational Inspection**: Users can inspect specific highlighted zones (e.g., *"Which facial regions exhibit unnatural skin texture?"*) within a stateful session.
+- **Grounded LLM Reasoning**: The language model acts strictly as an interpreter rather than an unguided classifier. Serialized XAI metrics prevent hallucinations.
+- **Conversational Inspection**: Users can inspect specific highlighted zones (e.g., *"Which facial regions exhibit unnatural skin texture?"*) within a stateful session.
 
 ---
 
@@ -116,13 +116,9 @@ Tested on an **NVIDIA GeForce RTX 4060 Ti GPU (16GB VRAM)**:
 
 ### 1. Clone the Repository
 ```bash
-git clone https://github.com/dylim-326/DeepEye.git
+git clone [https://github.com/dylim-326/DeepEye.git](https://github.com/dylim-326/DeepEye.git)
 cd DeepEye
-```
-
-### 2. Backend Setup (FastAPI)
-```bash
-cd backend
+2. Backend Setup (FastAPI)Bashcd backend
 python -m venv venv
 
 # Windows
@@ -134,33 +130,13 @@ pip install -r requirements.txt
 
 # Create .env file and add your credentials
 cp .env.example .env
-```
-Edit `.env` to include your Google Gemini API key:
-```env
-GEMINI_API_KEY=your_gemini_api_key_here
+Edit .env to include your Google Gemini API key:코드 스니펫GEMINI_API_KEY=your_gemini_api_key_here
 PORT=8000
-```
-
-Start the backend server:
-```bash
-uvicorn main:app --reload --host 0.0.0.0 --port 8000
-```
-
-### 3. Frontend Setup (React)
-Open a new terminal window:
-```bash
-cd frontend
+Start the backend server:Bashuvicorn main:app --reload --host 0.0.0.0 --port 8000
+3. Frontend Setup (React)Open a new terminal window:Bashcd frontend
 npm install
 npm start
-```
-The application will launch at `http://localhost:3000`.
-
----
-
-## 📂 7. Project Structure
-
-```text
-DeepEye/
+The application will launch at http://localhost:3000.📂 7. Project StructureDeepEye/
 ├── assets/                  # Architecture schematics, heatmaps, and UI screenshots
 │   ├── architecture.png     # Overall pipeline schematic (Fig. 1)
 │   ├── hybrid_lime.png      # Layered superpixel attribution (Fig. 2)
@@ -186,26 +162,4 @@ DeepEye/
 ├── .gitignore
 ├── LICENSE
 └── README.md
-```
-
----
-
-## 📝 Citation
-
-If you find this repository or framework helpful in your research, please cite our paper:
-
-```bibtex
-@article{lim2026deepeye,
-  title={DeepEye: A Human-Centric Deepfake Detection Framework with Hybrid Visual Explanations and Large Language Models},
-  author={Lim, Doyeon and Alawami, Mohsen Ali and Al, Walid Abdullah},
-  journal={IEEE Access},
-  year={2026},
-  publisher={IEEE}
-}
-```
-
----
-
-## 📄 License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+📄 LicenseThis project is licensed under the MIT License - see the LICENSE file for details.
