@@ -23,7 +23,7 @@ load_dotenv()
 app = FastAPI()
 
 # ---------------------------------------------------------
-# 0. Gemini 설정 및 세션 관리
+# Gemini 설정 및 세션 관리
 # ---------------------------------------------------------
 GENAI_KEY = os.getenv("GEMINI_API_KEY")
 client = genai.Client(api_key=GENAI_KEY, http_options={"api_version": "v1"})
@@ -54,11 +54,11 @@ def cleanup_old_files(directory: str, max_age_seconds: int = 3600):
                 if os.path.getmtime(file_path) < now - max_age_seconds:
                     os.remove(file_path)
     except Exception as e:
-        print(f"⚠️ Cleanup Error: {e}")
+        print(f"Cleanup Error: {e}")
 
 
 # ---------------------------------------------------------
-# 2. MesoNet2 모델 정의
+# MesoNet2 모델 정의
 # ---------------------------------------------------------
 class MesoNet2(nn.Module):
     def __init__(self, num_classes=2):
@@ -116,9 +116,9 @@ try:
     meso_model = MesoNet2().to(device)
     meso_model.load_state_dict(torch.load("models/MesoNet.pth", map_location=device))
     meso_model.eval()
-    print("✅ Models loaded successfully!")
+    print("Models loaded successfully!")
 except Exception as e:
-    print(f"❌ Model Load Error: {e}")
+    print(f"Model Load Error: {e}")
 
 explainer = lime_image.LimeImageExplainer()
 
@@ -138,7 +138,7 @@ def batch_predict_meso(imgs):
 
 
 # ---------------------------------------------------------
-# ✅ 1. 공학적 근거 기반 리포트 생성기
+# 공학적 근거 기반 리포트 생성기
 # ---------------------------------------------------------
 async def get_llm_report(data: dict):
     eff_result = "FAKE" if data["eff_score"] >= 0.5 else "REAL"
@@ -179,7 +179,7 @@ async def get_llm_report(data: dict):
 
 
 # ---------------------------------------------------------
-# ✅ 3. 분석 메인 로직 (타이머 측정 포함)
+# 분석 메인 로직 
 # ---------------------------------------------------------
 async def analyze_image(image: Image.Image, unique_id: str):
     inference_start = time.time()
@@ -271,7 +271,7 @@ async def analyze_image(image: Image.Image, unique_id: str):
 
 
 # ---------------------------------------------------------
-# ✅ API Endpoints (1단계 측정 포함)
+# API Endpoints
 # ---------------------------------------------------------
 @app.post("/predict")
 async def predict(background_tasks: BackgroundTasks, file: UploadFile = File(...)):
